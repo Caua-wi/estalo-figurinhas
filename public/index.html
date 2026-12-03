@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9f8f4">
+  <title>Estalo · Estúdio de figurinhas</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="bar"><div class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>estalo<span class="brand-dot">.</span></div>
+    <button id="account" class="account"><span class="dot"></span><span id="connection">Verificando conexão</span></button>
+  </div></header>
+  <main class="wrap">
+    <h1>Estúdio de figurinhas<span>.</span></h1>
+    <p class="intro">Escolha um vídeo, ajuste o trecho e envie com o som original.</p>
+    <div class="desk">
+      <section class="panel preview-panel" aria-labelledby="preview-title">
+        <div class="panel-heading"><h2 id="preview-title">Prévia</h2><span class="format">1:1</span></div>
+        <div class="stage" id="stage">
+          <div class="square" id="square">
+            <div class="empty" id="empty">
+              <div class="cassette" aria-hidden="true"><span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span><div class="label"><div class="lines"></div><div class="tape"><i></i><b></b><i></i></div></div><div class="base"></div></div>
+              <strong>Seu vídeo entra aqui</strong>
+              <span>Arraste um MP4 para esta área</span>
+            </div>
+            <video id="video" playsinline preload="auto" hidden></video>
+          </div>
+        </div>
+        <div class="transport"><button class="listen" id="play" disabled><span aria-hidden="true" id="play-icon">▶</span> <span id="play-label">Ouvir trecho</span></button><output id="clock">0:00,0 / 0:00,0</output></div>
+      </section>
+      <section class="panel settings" aria-labelledby="edit-title">
+        <div class="panel-heading"><h2 id="edit-title">Edição</h2></div>
+        <div class="controls">
+          <div class="group"><h3>Arquivo de vídeo</h3><label class="choose"><span aria-hidden="true">＋</span><span id="choose-label">Selecionar MP4</span><input id="file" type="file" accept="video/mp4,.mp4"></label><p class="hint" id="filename">MP4 de até 64 MB</p></div>
+          <fieldset disabled id="trim"><legend>Trecho do vídeo</legend><div class="times">
+            <label>Início <span><input id="start" type="number" min="0" step="0.1" value="0" aria-label="Início em segundos"> s</span></label>
+            <label>Fim <span><input id="end" type="number" min="0" step="0.1" value="0" aria-label="Fim em segundos"> s</span></label>
+          </div><div id="timeline" class="timeline"><label>Início<input id="start-range" aria-label="Mover início" type="range" min="0" max="1" step="0.1" value="0"></label><label>Fim<input id="end-range" aria-label="Mover fim" type="range" min="0" max="1" step="0.1" value="0"></label></div><p class="hint" id="duration">Selecione até 8 segundos.</p></fieldset>
+          <fieldset id="framing"><legend>Enquadramento</legend><div class="modes">
+            <label><input type="radio" name="mode" value="contain" checked><span><i class="frame contain" aria-hidden="true"></i>Imagem inteira</span></label>
+            <label><input type="radio" name="mode" value="cover"><span><i class="frame cover" aria-hidden="true"></i>Recorte quadrado</span></label>
+          </div></fieldset>
+          <p id="audio-note" class="warning" hidden></p>
+          <button id="send" class="primary" disabled>Enviar pro meu WhatsApp</button>
+          <p class="hint destination" id="destination">Destino privado configurado no computador</p>
+          <p id="feedback" role="status" aria-live="polite" hidden></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="dialog"><div class="dialog-head"><h2>Conexão do WhatsApp</h2><button id="close" aria-label="Fechar">×</button></div><p id="account-help"></p><img id="qr" alt="QR para vincular a conta de teste" width="240" height="240" hidden><p id="account-error" role="alert" hidden></p><button class="primary" id="connect">Vincular conta de teste</button></dialog>
+</body>
+</html>
